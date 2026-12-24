@@ -267,7 +267,14 @@ int main(int argc, char* argv[]) {
         res.set_content("{\"ok\":true}", "application/json");
     });
 
-        svr.Get("/", [](const httplib::Request&, httplib::Response& res) {
+            auto serveFavicon = [](const httplib::Request&, httplib::Response& res) {
+        res.set_header("Cache-Control", "public, max-age=3600");
+        res.set_content(R"(<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#18181b"/><path d="M36 6L12 36h18l-4 22 26-30H34z" fill="#facc15"/></svg>)", "image/svg+xml");
+    };
+    svr.Get("/favicon.svg", serveFavicon);
+    svr.Get("/favicon.ico", serveFavicon);
+
+    svr.Get("/", [](const httplib::Request&, httplib::Response& res) {
         { std::lock_guard<std::mutex> lock(state.mtx); state.pageViews++; if (state.pageViews % 5 == 0) saveStats(); }
         std::ifstream f("./web/index.html");
         if (f) {
@@ -284,6 +291,7 @@ int main(int argc, char* argv[]) {
     svr.listen(bindHost, port);
     return 0;
 }
+
 
 
 
