@@ -48,6 +48,7 @@
       <div class="progress-bar"><div id="rxBar" class="progress-fill"></div></div>
       <div id="rxStatus" style="font-family:monospace;color:#a5b4fc;margin-bottom:14px;">Connecting to sender's live pipe...</div>
       <button id="downloadBtn" class="btn" style="display:none;">⬇️ Save Decrypted File</button>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:10px;"><button id="rxCancelBtn" type="button" onclick="window.cancelActiveBeam()" style="padding:10px 16px;border-radius:12px;border:1px solid rgba(244,63,94,0.4);background:rgba(244,63,94,0.15);color:#fb7185;font-weight:600;font-size:13px;cursor:pointer;">⏹️ Cancel</button><button id="rxResetBtn" type="button" onclick="window.resetBeamUI()" style="display:none;padding:10px 16px;border-radius:12px;border:1px solid #3f3f46;background:rgba(255,255,255,0.08);color:#e4e4e7;font-weight:600;font-size:13px;cursor:pointer;">🔄 Done / Back</button></div>
     </div>
 
     <div id="sendCard">
@@ -74,6 +75,7 @@
           </div>
           <div class="progress-bar"><div id="txBar" class="progress-fill"></div></div>
           <div id="txMetrics" style="font-family:monospace;font-size:12px;color:#a1a1aa;">0.0 MB streamed</div>
+          <div style="margin-top:14px;"><button type="button" onclick="window.cancelActiveBeam()" style="padding:8px 16px;border-radius:10px;border:1px solid rgba(244,63,94,0.4);background:rgba(244,63,94,0.15);color:#fb7185;font-weight:600;font-size:12px;cursor:pointer;">⏹️ Cancel Beam</button></div>
         </div>
       </div>
 
@@ -294,4 +296,6 @@
   </script>
 </body>
 </html>
+
+
 

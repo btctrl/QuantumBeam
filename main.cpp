@@ -222,6 +222,26 @@ int main(int argc, char* argv[]) {
         res.set_content(pipe->kemCiphertext, "application/octet-stream");
     });
 
+        // 5. Abbruch-Endpunkt: Löscht die Pipe sofort aus dem RAM & benachrichtigt beide Seiten
+    svr.Post(R"(/api/pipe/abort/([A-Za-z0-9]+))", [](const httplib::Request& req, httplib::Response& res) {
+        std::shared_ptr<LivePipe> pipe;
+        {
+            std::lock_guard<std::mutex> lock(state.mtx);
+            auto it = state.pipes.find(req.matches[1]);
+            if (it == state.pipes.end()) { res.status = 404; return; }
+            pipe = it->second;
+            state.pipes.erase(it);
+        }
+        {
+            std::lock_guard<std::mutex> pLock(pipe->mtx);
+            pipe->aborted = true;
+            pipe->queue.clear();
+            pipe->cv.notify_all();
+        }
+        std::cout << "[ABORT] Pipe wiped from RAM: " << req.matches[1] << "\n";
+        res.set_content("{\"ok\":true}", "application/json");
+    });
+
     svr.set_mount_point("/", "./web");
     std::signal(SIGINT, [](int) { std::exit(0); });
     std::signal(SIGTERM, [](int) { std::exit(0); });
@@ -230,5 +250,6 @@ int main(int argc, char* argv[]) {
     svr.listen(bindHost, port);
     return 0;
 }
+
 
 
