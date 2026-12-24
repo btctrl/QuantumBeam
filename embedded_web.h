@@ -7,7 +7,8 @@ const std::string EMBEDDED_INDEX_HTML = R"QB_HTML(
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2318181b'/><path d='M36 6L12 36h18l-4 22 26-30H34z' fill='%23facc15'/></svg>">
+  <rect width='64' height='64' rx='16' fill='%2318181b'/><path d='M36 6L12 36h18l-4 22 26-30H34z' fill='%23facc15'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxODE4MWIiLz48cGF0aCBkPSJNMzYgNkwxMiAzNmgxOGwtNCAyMiAyNi0zMEgzNHoiIGZpbGw9IiNmYWNjMTUiLz48L3N2Zz4=">
   <title>QuantumBeam by btctrl-labs — Zero-Storage Encrypted Live Transfer</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -413,6 +414,7 @@ const std::string EMBEDDED_INDEX_HTML = R"QB_HTML(
   </script>
 </body>
 </html>
+
 
 
 
