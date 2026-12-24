@@ -2,3 +2,5 @@
 *.o
 QuantumBeam
 relays.dat
+
+stats.dat

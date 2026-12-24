@@ -111,6 +111,27 @@ const std::string EMBEDDED_INDEX_HTML = R"QB_HTML(
           <button class="btn" onclick="window.joinByCode()">Receive Live</button>
         </div>
       </div>
+            <div class="card" style="padding:18px 22px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;text-align:center;">
+          <div style="background:#09090b;border:1px solid #27272a;border-radius:12px;padding:12px;">
+            <div style="font-size:11px;color:#71717a;text-transform:uppercase;font-family:monospace;">Completed Beams</div>
+            <div id="stCompleted" style="font-size:20px;font-weight:800;color:#34d399;font-family:monospace;margin-top:2px;">0</div>
+          </div>
+          <div style="background:#09090b;border:1px solid #27272a;border-radius:12px;padding:12px;">
+            <div style="font-size:11px;color:#71717a;text-transform:uppercase;font-family:monospace;">Data Relayed</div>
+            <div id="stData" style="font-size:20px;font-weight:800;color:#a5b4fc;font-family:monospace;margin-top:2px;">0.0 MB</div>
+          </div>
+          <div style="background:#09090b;border:1px solid #27272a;border-radius:12px;padding:12px;">
+            <div style="font-size:11px;color:#71717a;text-transform:uppercase;font-family:monospace;">Page Visits</div>
+            <div id="stViews" style="font-size:20px;font-weight:800;color:#f4f4f5;font-family:monospace;margin-top:2px;">0</div>
+          </div>
+          <div style="background:#09090b;border:1px solid #27272a;border-radius:12px;padding:12px;">
+            <div style="font-size:11px;color:#71717a;text-transform:uppercase;font-family:monospace;">Relay Uptime</div>
+            <div id="stUptime" style="font-size:20px;font-weight:800;color:#fbbf24;font-family:monospace;margin-top:2px;">0m</div>
+          </div>
+        </div>
+      </div>
+
       <div class="card">
         <h2 style="font-size:17px;margin-bottom:6px;">Open-Source C++20 Engine &amp; Decentralized Relays</h2>
         <p style="font-size:13px;color:#a1a1aa;margin-bottom:14px;">Single standalone C++20 binary (~2 MB). Zero external runtime dependencies, runs natively on Linux &amp; Windows.</p>
@@ -369,7 +390,19 @@ const std::string EMBEDDED_INDEX_HTML = R"QB_HTML(
     dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag'); window.startLiveBeam(e.dataTransfer.files[0]); });
 
     async function loadStats() {
-      try { const st = await (await fetch('/api/status')).json(); document.getElementById('relayStats').innerText = `Active Pipes: ${st.activePipes} • Total Streams: ${st.totalStreams}`; } catch (e) {}
+      try {
+        const st = await (await fetch('/api/status')).json();
+        document.getElementById('relayStats').innerText = `Active Pipes: ${st.activePipes} • Total Streams: ${st.totalStreams}`;
+        document.getElementById('stCompleted').innerText = `${st.completedStreams || 0} / ${st.totalStreams || 0}`;
+        const bytes = st.totalBytesRelayed || 0;
+        document.getElementById('stData').innerText = bytes >= 1073741824 ? `${(bytes / 1073741824).toFixed(2)} GB` : `${(bytes / 1048576).toFixed(1)} MB`;
+        document.getElementById('stViews').innerText = st.pageViews || 0;
+        const up = st.uptimeSeconds || 0;
+        const h = Math.floor(up / 3600);
+        const m = Math.floor((up % 3600) / 60);
+        document.getElementById('stUptime').innerText = h > 24 ? `${Math.floor(h/24)}d ${h%24}h` : (h > 0 ? `${h}h ${m}m` : `${m}m`);
+      } catch (e) {}
+    } • Total Streams: ${st.totalStreams}`; } catch (e) {}
     }
 
     const hashCode = new URLSearchParams(location.hash.slice(1)).get('code');
@@ -378,6 +411,8 @@ const std::string EMBEDDED_INDEX_HTML = R"QB_HTML(
   </script>
 </body>
 </html>
+
+
 
 
 

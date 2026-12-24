@@ -43,7 +43,21 @@ struct RelayState {
     std::set<std::string> knownRelays;
     std::string publicUrl;
     uint64_t totalStreams = 0;
+    uint64_t completedStreams = 0;
+    uint64_t totalBytesRelayed = 0;
+    uint64_t pageViews = 0;
+    uint64_t startedAt = static_cast<uint64_t>(std::time(nullptr));
 } state;
+
+void saveStats() {
+    std::ofstream out("stats.dat", std::ios::trunc);
+    if (out) out << state.totalStreams << " " << state.completedStreams << " " << state.totalBytesRelayed << " " << state.pageViews << "\n";
+}
+
+void loadStatsFile() {
+    std::ifstream in("stats.dat");
+    if (in) in >> state.totalStreams >> state.completedStreams >> state.totalBytesRelayed >> state.pageViews;
+}
 
 std::string randomId(size_t len = 12) {
     static const char chars[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -84,15 +98,20 @@ int main(int argc, char* argv[]) {
     }
 
     if (!state.publicUrl.empty()) state.knownRelays.insert(state.publicUrl);
+    loadStatsFile();
     std::thread(cleanupWorker).detach();
 
     httplib::Server svr;
 
     svr.Get("/api/status", [](const httplib::Request&, httplib::Response& res) {
         std::lock_guard<std::mutex> lock(state.mtx);
+        uint64_t up = static_cast<uint64_t>(std::time(nullptr)) - state.startedAt;
         res.set_content("{\"service\":\"QuantumBeam Zero-Storage Live Pipe\",\"activePipes\":" + std::to_string(state.pipes.size()) +
                         ",\"totalStreams\":" + std::to_string(state.totalStreams) +
-                        ",\"relaysCount\":" + std::to_string(state.knownRelays.size()) + "}", "application/json");
+                        ",\"completedStreams\":" + std::to_string(state.completedStreams) +
+                        ",\"totalBytesRelayed\":" + std::to_string(state.totalBytesRelayed) +
+                        ",\"pageViews\":" + std::to_string(state.pageViews) +
+                        ",\"uptimeSeconds\":" + std::to_string(up) + "}", "application/json");
     });
 
     // 1. Sender registriert einen neuen Live-Tunnel (0 Bytes hochgeladen!)
@@ -143,8 +162,13 @@ int main(int argc, char* argv[]) {
 
         if (req.has_header("X-EOF")) {
             pipe->finished = true;
+            std::lock_guard<std::mutex> sLock(state.mtx);
+            state.completedStreams++;
+            saveStats();
         } else {
             pipe->queue.push_back(req.body);
+            std::lock_guard<std::mutex> sLock(state.mtx);
+            state.totalBytesRelayed += req.body.size();
         }
         pipe->cv.notify_all();
         res.set_content("{\"ok\":true}", "application/json");
@@ -244,6 +268,7 @@ int main(int argc, char* argv[]) {
     });
 
         svr.Get("/", [](const httplib::Request&, httplib::Response& res) {
+        { std::lock_guard<std::mutex> lock(state.mtx); state.pageViews++; if (state.pageViews % 5 == 0) saveStats(); }
         std::ifstream f("./web/index.html");
         if (f) {
             std::string liveHtml((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
@@ -259,6 +284,7 @@ int main(int argc, char* argv[]) {
     svr.listen(bindHost, port);
     return 0;
 }
+
 
 
 
