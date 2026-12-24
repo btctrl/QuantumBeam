@@ -6,7 +6,8 @@ const std::string EMBEDDED_INDEX_HTML = R"QB_HTML(
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2318181b'/><path d='M36 6L12 36h18l-4 22 26-30H34z' fill='%23facc15'/></svg>">
   <title>QuantumBeam by btctrl-labs — Zero-Storage Encrypted Live Transfer</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -412,6 +413,7 @@ const std::string EMBEDDED_INDEX_HTML = R"QB_HTML(
   </script>
 </body>
 </html>
+
 
 
 
