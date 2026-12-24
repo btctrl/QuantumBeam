@@ -1,0 +1,292 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuantumBeam — Post-Quantum P2P Live Stream (ML-KEM-768)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: radial-gradient(circle at top, #18181b 0%, #09090b 65%); color: #f4f4f5; min-height: 100vh; padding: 24px; }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid #27272a; margin-bottom: 28px; flex-wrap: wrap; gap: 10px; }
+    .logo { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #34d399; box-shadow: 0 0 12px #34d399; }
+    .pill { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.35); color: #a5b4fc; font-family: monospace; }
+    .hero { text-align: center; margin-bottom: 24px; }
+    .hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .hero p { color: #a1a1aa; font-size: 14px; max-width: 600px; margin: 0 auto; line-height: 1.5; }
+    .card { background: rgba(24,24,27,0.88); border: 1px solid #27272a; border-radius: 20px; padding: 24px; margin-bottom: 20px; }
+    .drop-zone { border: 2px dashed #3f3f46; border-radius: 16px; padding: 36px 20px; text-align: center; cursor: pointer; transition: 0.2s; background: rgba(9,9,11,0.5); }
+    .drop-zone:hover, .drop-zone.drag { border-color: #6366f1; background: rgba(99,102,241,0.08); }
+    .btn { padding: 11px 18px; border-radius: 12px; border: none; background: #4f46e5; color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn:hover { background: #6366f1; }
+    .rx-bar-box { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+    .code-badge { font-size: 26px; font-weight: 800; letter-spacing: 0.14em; font-family: monospace; color: #34d399; background: #09090b; border: 1px solid rgba(52,211,153,0.35); padding: 10px 20px; border-radius: 14px; display: inline-block; margin: 10px 0; }
+    .share-box { display: none; margin-top: 20px; padding-top: 20px; border-top: 1px solid #27272a; text-align: center; }
+    .link-row { display: flex; gap: 8px; max-width: 520px; margin: 12px auto 0; }
+    input[type="text"] { flex: 1; padding: 11px 14px; border-radius: 10px; background: #09090b; border: 1px solid #3f3f46; color: #34d399; font-family: monospace; font-size: 12px; outline: none; }
+    .progress-bar { width: 100%; height: 10px; background: #09090b; border-radius: 999px; overflow: hidden; border: 1px solid #27272a; margin: 14px 0 8px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #6366f1, #34d399); transition: width 0.15s; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .mini-card { background: #09090b; border: 1px solid #27272a; border-radius: 14px; padding: 16px; }
+    code { background: #18181b; padding: 2px 6px; border-radius: 6px; font-family: monospace; font-size: 12px; color: #a5b4fc; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo"><span class="dot"></span>QUANTUM<span style="color:#818cf8;">BEAM</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="pill" style="border-color:rgba(52,211,153,0.45);color:#34d399;">NIST ML-KEM-768 (Post-Quantum)</span>
+        <span class="pill">GZIP + AES-256-GCM</span>
+        <span class="pill" id="relayStats">Active Pipes: 0</span>
+      </div>
+    </header>
+
+    <div id="receiveCard" class="card" style="display:none;text-align:center;">
+      <h2 style="margin-bottom:8px;">Post-Quantum Encrypted Stream</h2>
+      <p style="color:#a1a1aa;font-size:13px;margin-bottom:12px;">Performing NIST ML-KEM-768 key encapsulation &amp; AES-256-GCM decryption locally in your browser.</p>
+      <div class="progress-bar"><div id="rxBar" class="progress-fill"></div></div>
+      <div id="rxStatus" style="font-family:monospace;color:#a5b4fc;margin-bottom:14px;">Generating ephemeral ML-KEM-768 keypair...</div>
+      <button id="downloadBtn" class="btn" style="display:none;">⬇️ Save Decrypted File</button>
+    </div>
+
+    <div id="sendCard">
+      <div class="hero">
+        <h1>Post-Quantum Zero-Storage File Beam</h1>
+        <p>Protected with <strong>NIST ML-KEM-768</strong> key exchange + <strong>AES-256-GCM</strong>. Compressed on the fly and streamed through a volatile RAM pipe with zero server storage.</p>
+      </div>
+
+      <div class="card">
+        <div id="dropZone" class="drop-zone" onclick="document.getElementById('fileInput').click()">
+          <div style="font-size:34px;margin-bottom:8px;">🛡️</div>
+          <div style="font-size:16px;font-weight:600;margin-bottom:4px;">Select or drop any file for Post-Quantum Beam</div>
+          <div style="font-size:12px;color:#a1a1aa;">ML-KEM-768 Key Exchange • Auto-GZIP • Zero Relay Storage</div>
+          <input type="file" id="fileInput" style="display:none;" onchange="window.startLiveBeam(this.files[0])">
+        </div>
+
+        <div id="shareBox" class="share-box">
+          <div id="txStatus" style="font-size:13px;color:#fbbf24;font-weight:600;margin-bottom:6px;">⏳ Waiting for receiver's ML-KEM-768 public key...</div>
+          <div style="font-size:11px;color:#a1a1aa;text-transform:uppercase;letter-spacing:0.06em;">6-Digit Voice / Chat Code</div>
+          <div class="code-badge" id="beamCodeDisplay">000-000</div><br>
+          <div class="link-row">
+            <input id="shareLink" type="text" readonly>
+            <button class="btn" onclick="window.copyShareLink()">Copy</button>
+          </div>
+          <div class="progress-bar"><div id="txBar" class="progress-fill"></div></div>
+          <div id="txMetrics" style="font-family:monospace;font-size:12px;color:#a1a1aa;">0.0 MB streamed</div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px 24px;">
+        <div class="rx-bar-box">
+          <span style="font-size:14px;font-weight:600;color:#e4e4e7;">📥 Have a 6-Digit Beam Code?</span>
+          <input id="rxCodeInput" type="text" maxlength="7" placeholder="e.g. 849-201" style="max-width:150px;text-align:center;font-size:15px;letter-spacing:0.1em;">
+          <button class="btn" onclick="window.joinByCode()">Receive Live</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:16px;margin-bottom:6px;">Portable C++20 Binary &amp; Community Relays</h2>
+        <p style="font-size:13px;color:#a1a1aa;margin-bottom:14px;">Single standalone C++20 executable (~2 MB). Zero dependencies, runs on Windows &amp; Linux.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h3 style="font-size:15px;margin-bottom:6px;">🪟 Windows &amp; 🐧 Linux Source</h3>
+            <p style="font-size:13px;color:#a1a1aa;margin-bottom:12px;">Standalone binary or build from source on GitHub.</p>
+            <a href="https://github.com/btctrl/QuantumBeam" target="_blank" class="btn" style="background:rgba(255,255,255,0.08);border:1px solid #3f3f46;">View on GitHub</a>
+          </div>
+          <div class="mini-card">
+            <h3 style="font-size:15px;margin-bottom:6px;">🌐 Host a Blind-Relay Node</h3>
+            <p style="font-size:13px;color:#a1a1aa;margin-bottom:10px;">Run your own zero-storage relay (&lt;10 MB RAM):</p>
+            <code>./QuantumBeam --bind 0.0.0.0</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import { MlKem768 } from "https://esm.sh";
+
+    const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    const ub64 = str => Uint8Array.from(atob(str.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
+
+    // Kombiniert ML-KEM-768 Shared Secret (32B) + Raum-Code-Salt via SHA-256 zu einem hybriden AES-256-GCM Schlüssel
+    async function deriveHybridAesKey(kemSharedSecret, cleanCode) {
+      const codeBytes = new TextEncoder().encode("QB-PQ-" + cleanCode);
+      const combined = new Uint8Array(kemSharedSecret.length + codeBytes.length);
+      combined.set(kemSharedSecret, 0);
+      combined.set(codeBytes, kemSharedSecret.length);
+      const digest = await crypto.subtle.digest("SHA-256", combined);
+      return crypto.subtle.importKey("raw", digest, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+    }
+
+    async function codeToPipeId(cleanCode) {
+      const bits = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("PIPE-ID-" + cleanCode));
+      return Array.from(new Uint8Array(bits)).slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    window.startLiveBeam = async function(file) {
+      if (!file) return;
+      const rnd = crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000;
+      const codeStr = String(rnd);
+      const pipeId = await codeToPipeId(codeStr);
+
+      await fetch('/api/pipe/create?customId=' + pipeId, { method: 'POST' });
+
+      const shareUrl = `${location.origin}/#code=${codeStr}`;
+      document.getElementById('shareBox').style.display = 'block';
+      document.getElementById('beamCodeDisplay').innerText = codeStr.slice(0, 3) + "-" + codeStr.slice(3);
+      document.getElementById('shareLink').value = shareUrl;
+
+      // 1. Warten auf den 1.184-Byte ML-KEM-768 Public Key des Empfängers
+      let rxKemPub = null;
+      while (!rxKemPub) {
+        const res = await fetch('/api/pipe/kem_pub/' + pipeId);
+        if (res.status === 204) continue;
+        if (!res.ok) return;
+        rxKemPub = new Uint8Array(await res.arrayBuffer());
+      }
+
+      document.getElementById('txStatus').innerHTML = '<span style="color:#a5b4fc;">🔐 Encapsulating NIST ML-KEM-768 shared secret...</span>';
+
+      // 2. ML-KEM-768 Encapsulation -> erzeugt Ciphertext (1.088 B) + Shared Secret (32 B)
+      const kem = new MlKem768();
+      const [kemCiphertext, sharedSecret] = await kem.encap(rxKemPub);
+      const aesKey = await deriveHybridAesKey(sharedSecret, codeStr);
+
+      // 3. Metadaten verschlüsseln & ML-KEM-768 Ciphertext an Empfänger senden
+      const ivMeta = crypto.getRandomValues(new Uint8Array(12));
+      const metaBytes = new TextEncoder().encode(JSON.stringify({ name: file.name, type: file.type || "application/octet-stream", size: file.size }));
+      const encMetaBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv: ivMeta }, aesKey, metaBytes);
+
+      await fetch('/api/pipe/kem_ct/' + pipeId, {
+        method: 'POST',
+        headers: { 'X-Enc-Meta': b64u(ivMeta) + "." + b64u(encMetaBuf) },
+        body: kemCiphertext
+      });
+
+      document.getElementById('txStatus').innerHTML = '<span style="color:#34d399;">🚀 Post-Quantum Tunnel active! Streaming GZIP + AES-256-GCM...</span>';
+
+      // 4. Datei komprimieren & mit dem hybriden Schlüssel verschlüsselt streamen
+      const reader = file.stream().pipeThrough(new CompressionStream('gzip')).getReader();
+      let sentCompressed = 0;
+      const startTime = Date.now();
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const ivChunk = crypto.getRandomValues(new Uint8Array(12));
+        const encChunk = await crypto.subtle.encrypt({ name: "AES-GCM", iv: ivChunk }, aesKey, value);
+        const packet = new Uint8Array(12 + encChunk.byteLength);
+        packet.set(ivChunk, 0);
+        packet.set(new Uint8Array(encChunk), 12);
+
+        await fetch('/api/pipe/push/' + pipeId, { method: 'POST', body: packet });
+        sentCompressed += value.byteLength;
+        const sec = Math.max(0.1, (Date.now() - startTime) / 1000);
+        document.getElementById('txBar').style.width = '75%';
+        document.getElementById('txMetrics').innerText = `${(sentCompressed / 1048576).toFixed(2)} MB compressed streamed (${((sentCompressed / 1048576) / sec).toFixed(2)} MB/s)`;
+      }
+
+      await fetch('/api/pipe/push/' + pipeId, { method: 'POST', headers: { 'X-EOF': '1' } });
+      document.getElementById('txBar').style.width = '100%';
+      document.getElementById('txStatus').innerHTML = '<span style="color:#34d399;">✓ Post-Quantum stream complete! Zero data left on relay.</span>';
+    };
+
+    window.copyShareLink = function() {
+      const inp = document.getElementById('shareLink');
+      inp.select();
+      navigator.clipboard.writeText(inp.value);
+    };
+
+    window.joinByCode = function() {
+      const val = document.getElementById('rxCodeInput').value.replace(/[^0-9]/g, '');
+      if (val.length !== 6) { alert("Please enter a valid 6-digit Beam Code."); return; }
+      location.hash = "code=" + val;
+      receiveFromCode(val);
+    };
+
+    async function receiveFromCode(rawCode) {
+      const cleanCode = rawCode.replace(/[^0-9]/g, '');
+      document.getElementById('sendCard').style.display = 'none';
+      document.getElementById('receiveCard').style.display = 'block';
+      const rxStatus = document.getElementById('rxStatus');
+
+      const pipeId = await codeToPipeId(cleanCode);
+
+      // 1. Ephemeres ML-KEM-768 Schlüsselpaar im Browser erzeugen & Public Key hochladen
+      const kem = new MlKem768();
+      const [pkR, skR] = await kem.generateKeyPair();
+      const pubRes = await fetch('/api/pipe/kem_pub/' + pipeId, { method: 'POST', body: pkR });
+      if (!pubRes.ok) { rxStatus.innerText = "❌ Stream not found or expired."; return; }
+
+      rxStatus.innerText = "🔐 Waiting for sender's ML-KEM-768 key encapsulation...";
+
+      // 2. ML-KEM-768 Ciphertext vom Sender abholen & entkapseln
+      let kemCt = null;
+      let encMetaHdr = "";
+      while (!kemCt) {
+        const ctRes = await fetch('/api/pipe/kem_ct/' + pipeId);
+        if (ctRes.status === 204) continue;
+        if (!ctRes.ok) { rxStatus.innerText = "❌ Handshake failed."; return; }
+        encMetaHdr = ctRes.headers.get('X-Enc-Meta') || "";
+        kemCt = new Uint8Array(await ctRes.arrayBuffer());
+      }
+
+      const sharedSecret = await kem.decap(kemCt, skR);
+      const aesKey = await deriveHybridAesKey(sharedSecret, cleanCode);
+
+      const [ivM, encM] = encMetaHdr.split('.');
+      const decM = await crypto.subtle.decrypt({ name: "AES-GCM", iv: ub64(ivM) }, aesKey, ub64(encM));
+      const meta = JSON.parse(new TextDecoder().decode(decM));
+
+      // 3. Chunks live empfangen, entschlüsseln & entpacken
+      const decryptedChunks = [];
+      let receivedBytes = 0;
+      while (true) {
+        const res = await fetch('/api/pipe/pull/' + pipeId);
+        if (res.status === 204) continue;
+        if (!res.ok) break;
+        if (res.headers.get('X-EOF') === '1') break;
+
+        const packet = new Uint8Array(await res.arrayBuffer());
+        if (packet.byteLength > 12) {
+          const decChunk = await crypto.subtle.decrypt({ name: "AES-GCM", iv: packet.slice(0, 12) }, aesKey, packet.slice(12));
+          decryptedChunks.push(decChunk);
+          receivedBytes += decChunk.byteLength;
+          const pct = meta.size > 0 ? Math.min(99, Math.round((receivedBytes / meta.size) * 100)) : 50;
+          document.getElementById('rxBar').style.width = pct + '%';
+          rxStatus.innerText = `Streaming "${meta.name}"... ${(receivedBytes / 1048576).toFixed(2)} MB received`;
+        }
+      }
+
+      rxStatus.innerText = `Decompressing "${meta.name}"...`;
+      const gzBlob = new Blob(decryptedChunks);
+      const finalBlob = await new Response(gzBlob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+      const typedBlob = new Blob([finalBlob], { type: meta.type });
+      const url = URL.createObjectURL(typedBlob);
+
+      document.getElementById('rxBar').style.width = '100%';
+      rxStatus.innerHTML = `✓ Decrypted via ML-KEM-768: <strong>${meta.name}</strong> (${(typedBlob.size / 1048576).toFixed(2)} MB)`;
+      const btn = document.getElementById('downloadBtn');
+      btn.style.display = 'inline-block';
+      btn.onclick = () => { const a = document.createElement('a'); a.href = url; a.download = meta.name; a.click(); };
+    }
+
+    async function loadStats() {
+      try {
+        const st = await (await fetch('/api/status')).json();
+        document.getElementById('relayStats').innerText = `Active Pipes: ${st.activePipes} • Total Streams: ${st.totalStreams}`;
+      } catch (e) {}
+    }
+
+    const hashCode = new URLSearchParams(location.hash.slice(1)).get('code');
+    if (hashCode && hashCode.length === 6) receiveFromCode(hashCode);
+
+    loadStats();
+    setInterval(loadStats, 8000);
+  </script>
+</body>
+</html>
+
+
