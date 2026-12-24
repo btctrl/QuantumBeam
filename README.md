@@ -17,4 +17,5 @@ make
 ```
 
 ## License & Legal
-Released under the **MIT License** by **btctrl-labs** (Zuchwil, Switzerland). See [`SECURITY.md`](SECURITY.md) for vulnerability disclosure.
+Released under the **MIT License** by **btctrl-labs** (Switzerland). See [`SECURITY.md`](SECURITY.md) for vulnerability disclosure.
+
