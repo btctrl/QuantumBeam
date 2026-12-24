@@ -56,7 +56,7 @@ const std::string EMBEDDED_INDEX_HTML = R"QB_HTML(
         <span class="lab-tag">by btctrl-labs</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <span class="pill" style="border-color:rgba(52,211,153,0.45);color:#34d399;">NIST ML-KEM-768 (Post-Quantum)</span>
+        <span class="pill" style="border-color:rgba(52,211,153,0.45);color:#34d399;">Quantum-Safe AES-256-GCM</span>
         <span class="pill">GZIP + AES-256-GCM</span>
         <span class="pill" id="relayStats">Active Pipes: 0</span>
       </div>
@@ -378,6 +378,7 @@ const std::string EMBEDDED_INDEX_HTML = R"QB_HTML(
   </script>
 </body>
 </html>
+
 
 
 )QB_HTML";
