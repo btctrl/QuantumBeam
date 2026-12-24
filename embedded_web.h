@@ -8,7 +8,18 @@ const std::string EMBEDDED_INDEX_HTML = R"QB_HTML(
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
   <rect width='64' height='64' rx='16' fill='%2318181b'/><path d='M36 6L12 36h18l-4 22 26-30H34z' fill='%23facc15'/></svg>">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+    <link id="dynFav" rel="icon" type="image/png">
+  <script>
+    (() => {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+      const x = c.getContext('2d');
+      x.fillStyle = '#18181b'; x.beginPath(); x.roundRect(0, 0, 64, 64, 16); x.fill();
+      x.fillStyle = '#facc15'; x.beginPath();
+      x.moveTo(36, 6); x.lineTo(12, 36); x.lineTo(30, 36); x.lineTo(26, 58); x.lineTo(52, 28); x.lineTo(34, 28);
+      x.closePath(); x.fill();
+      document.getElementById('dynFav').href = c.toDataURL('image/png');
+    })();
+  </script>
   <title>QuantumBeam by btctrl-labs — Zero-Storage Encrypted Live Transfer</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -414,6 +425,7 @@ const std::string EMBEDDED_INDEX_HTML = R"QB_HTML(
   </script>
 </body>
 </html>
+
 
 
 
