@@ -1,0 +1,31 @@
+﻿name: Build Standalone Releases
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Static Linux Binary
+        run: g++ -std=c++20 -O3 -static main.cpp -o QuantumBeam-linux-x64 -lpthread
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: QuantumBeam-linux-x64
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Static Windows Executable
+        run: g++ -std=c++20 -O3 -static main.cpp -o QuantumBeam-win-x64.exe -lws2_32
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: QuantumBeam-win-x64.exe

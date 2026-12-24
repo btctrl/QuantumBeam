@@ -3,6 +3,7 @@
 #endif
 
 #include "httplib.h"
+#include "embedded_web.h"
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -242,7 +243,15 @@ int main(int argc, char* argv[]) {
         res.set_content("{\"ok\":true}", "application/json");
     });
 
-    svr.set_mount_point("/", "./web");
+        svr.Get("/", [](const httplib::Request&, httplib::Response& res) {
+        std::ifstream f("./web/index.html");
+        if (f) {
+            std::string liveHtml((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+            res.set_content(liveHtml, "text/html");
+        } else {
+            res.set_content(EMBEDDED_INDEX_HTML, "text/html");
+        }
+    });
     std::signal(SIGINT, [](int) { std::exit(0); });
     std::signal(SIGTERM, [](int) { std::exit(0); });
 
@@ -250,6 +259,7 @@ int main(int argc, char* argv[]) {
     svr.listen(bindHost, port);
     return 0;
 }
+
 
 
 
