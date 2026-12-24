@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QuantumBeam — Post-Quantum P2P Live Stream (ML-KEM-768)</title>
+  <title>QuantumBeam — Zero-Storage P2P Live Stream</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: radial-gradient(circle at top, #18181b 0%, #09090b 65%); color: #f4f4f5; min-height: 100vh; padding: 24px; }
@@ -14,7 +14,7 @@
     .pill { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.35); color: #a5b4fc; font-family: monospace; }
     .hero { text-align: center; margin-bottom: 24px; }
     .hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
-    .hero p { color: #a1a1aa; font-size: 14px; max-width: 600px; margin: 0 auto; line-height: 1.5; }
+    .hero p { color: #a1a1aa; font-size: 14px; max-width: 580px; margin: 0 auto; line-height: 1.5; }
     .card { background: rgba(24,24,27,0.88); border: 1px solid #27272a; border-radius: 20px; padding: 24px; margin-bottom: 20px; }
     .drop-zone { border: 2px dashed #3f3f46; border-radius: 16px; padding: 36px 20px; text-align: center; cursor: pointer; transition: 0.2s; background: rgba(9,9,11,0.5); }
     .drop-zone:hover, .drop-zone.drag { border-color: #6366f1; background: rgba(99,102,241,0.08); }
@@ -25,7 +25,7 @@
     .share-box { display: none; margin-top: 20px; padding-top: 20px; border-top: 1px solid #27272a; text-align: center; }
     .link-row { display: flex; gap: 8px; max-width: 520px; margin: 12px auto 0; }
     input[type="text"] { flex: 1; padding: 11px 14px; border-radius: 10px; background: #09090b; border: 1px solid #3f3f46; color: #34d399; font-family: monospace; font-size: 12px; outline: none; }
-    .progress-bar { width: 100%; height: 10px; background: #09090b; border-radius: 999px; overflow: hidden; border: 1px solid #27272a; margin: 14px 0 8px; }
+    .progress-bar { width: 100%; height: 12px; background: #09090b; border-radius: 999px; overflow: hidden; border: 1px solid #27272a; margin: 14px 0 8px; }
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #6366f1, #34d399); transition: width 0.15s; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
     .mini-card { background: #09090b; border: 1px solid #27272a; border-radius: 14px; padding: 16px; }
@@ -37,36 +37,36 @@
     <header>
       <div class="logo"><span class="dot"></span>QUANTUM<span style="color:#818cf8;">BEAM</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <span class="pill" style="border-color:rgba(52,211,153,0.45);color:#34d399;">NIST ML-KEM-768 (Post-Quantum)</span>
-        <span class="pill">GZIP + AES-256-GCM</span>
+        <span class="pill">Zero-Storage Live Pipe</span>
+        <span class="pill">1MB Turbo Chunks • AES-256-GCM</span>
         <span class="pill" id="relayStats">Active Pipes: 0</span>
       </div>
     </header>
 
     <div id="receiveCard" class="card" style="display:none;text-align:center;">
-      <h2 style="margin-bottom:8px;">Post-Quantum Encrypted Stream</h2>
-      <p style="color:#a1a1aa;font-size:13px;margin-bottom:12px;">Performing NIST ML-KEM-768 key encapsulation &amp; AES-256-GCM decryption locally in your browser.</p>
+      <h2 style="margin-bottom:8px;">Receiving Encrypted Live Stream</h2>
+      <p style="color:#fbbf24;font-size:12px;margin-bottom:10px;">📱 Screen Wake-Lock active — please keep this tab open until finished.</p>
       <div class="progress-bar"><div id="rxBar" class="progress-fill"></div></div>
-      <div id="rxStatus" style="font-family:monospace;color:#a5b4fc;margin-bottom:14px;">Generating ephemeral ML-KEM-768 keypair...</div>
+      <div id="rxStatus" style="font-family:monospace;color:#a5b4fc;margin-bottom:14px;">Connecting to sender's live pipe...</div>
       <button id="downloadBtn" class="btn" style="display:none;">⬇️ Save Decrypted File</button>
     </div>
 
     <div id="sendCard">
       <div class="hero">
-        <h1>Post-Quantum Zero-Storage File Beam</h1>
-        <p>Protected with <strong>NIST ML-KEM-768</strong> key exchange + <strong>AES-256-GCM</strong>. Compressed on the fly and streamed through a volatile RAM pipe with zero server storage.</p>
+        <h1>Zero-Storage Encrypted Live Beam</h1>
+        <p>End-to-end AES-256-GCM encrypted live streaming through a volatile RAM pipe. Zero server storage, smart compression &amp; mobile wake-lock.</p>
       </div>
 
       <div class="card">
         <div id="dropZone" class="drop-zone" onclick="document.getElementById('fileInput').click()">
-          <div style="font-size:34px;margin-bottom:8px;">🛡️</div>
-          <div style="font-size:16px;font-weight:600;margin-bottom:4px;">Select or drop any file for Post-Quantum Beam</div>
-          <div style="font-size:12px;color:#a1a1aa;">ML-KEM-768 Key Exchange • Auto-GZIP • Zero Relay Storage</div>
+          <div style="font-size:34px;margin-bottom:8px;">⚡</div>
+          <div style="font-size:16px;font-weight:600;margin-bottom:4px;">Select or drop any file to open a live beam</div>
+          <div style="font-size:12px;color:#a1a1aa;">1 MB Turbo Streaming • Smart Compression • Zero Relay Storage</div>
           <input type="file" id="fileInput" style="display:none;" onchange="window.startLiveBeam(this.files[0])">
         </div>
 
         <div id="shareBox" class="share-box">
-          <div id="txStatus" style="font-size:13px;color:#fbbf24;font-weight:600;margin-bottom:6px;">⏳ Waiting for receiver's ML-KEM-768 public key...</div>
+          <div id="txStatus" style="font-size:13px;color:#fbbf24;font-weight:600;margin-bottom:6px;">⏳ Waiting for receiver to enter code or open link...</div>
           <div style="font-size:11px;color:#a1a1aa;text-transform:uppercase;letter-spacing:0.06em;">6-Digit Voice / Chat Code</div>
           <div class="code-badge" id="beamCodeDisplay">000-000</div><br>
           <div class="link-row">
@@ -93,7 +93,7 @@
           <div class="mini-card">
             <h3 style="font-size:15px;margin-bottom:6px;">🪟 Windows &amp; 🐧 Linux Source</h3>
             <p style="font-size:13px;color:#a1a1aa;margin-bottom:12px;">Standalone binary or build from source on GitHub.</p>
-            <a href="https://github.com/btctrl/QuantumBeam" target="_blank" class="btn" style="background:rgba(255,255,255,0.08);border:1px solid #3f3f46;">View on GitHub</a>
+            <a href="https://github.com" target="_blank" class="btn" style="background:rgba(255,255,255,0.08);border:1px solid #3f3f46;">View on GitHub</a>
           </div>
           <div class="mini-card">
             <h3 style="font-size:15px;margin-bottom:6px;">🌐 Host a Blind-Relay Node</h3>
@@ -104,11 +104,16 @@
       </div>
     </div>
   </div>
-    <script>
+  <script>
     const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
     const ub64 = str => Uint8Array.from(atob(str.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
+    const CHUNK_BATCH_SIZE = 1024 * 1024; // 1 MB Pakete (16x schneller als 64 KB)
 
-    // Leitet aus dem 6-stelligen Raum-Code via PBKDF2-SHA512 (250.000 Iterationen) Pipe-ID & lokalen AES-256-GCM Key ab
+    async function requestWakeLock() {
+      try { if ('wakeLock' in navigator) return await navigator.wakeLock.request('screen'); } catch (e) {}
+      return null;
+    }
+
     async function deriveKeys(cleanCode) {
       const enc = new TextEncoder();
       const baseKey = await crypto.subtle.importKey("raw", enc.encode("QB-ZERO-" + cleanCode), "PBKDF2", false, ["deriveBits", "deriveKey"]);
@@ -123,58 +128,83 @@
 
     window.startLiveBeam = async function(file) {
       if (!file) return;
-      const rnd = crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000;
-      const codeStr = String(rnd);
-      const { pipeId, aesKey } = await deriveKeys(codeStr);
+      const wakeLock = await requestWakeLock();
+      try {
+        const rnd = crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000;
+        const codeStr = String(rnd);
+        const { pipeId, aesKey } = await deriveKeys(codeStr);
 
-      const ivMeta = crypto.getRandomValues(new Uint8Array(12));
-      const metaBytes = new TextEncoder().encode(JSON.stringify({ name: file.name, type: file.type || "application/octet-stream", size: file.size }));
-      const encMetaBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv: ivMeta }, aesKey, metaBytes);
+        const alreadyCompressed = /\.(mp4|mov|mkv|avi|webm|m4v|jpg|jpeg|png|gif|webp|heic|zip|rar|7z|gz|pdf|mp3|aac|flac)$/i.test(file.name);
+        const useGzip = !alreadyCompressed;
 
-      const res = await fetch('/api/pipe/create?customId=' + pipeId, {
-        method: 'POST',
-        headers: { 'X-Enc-Meta': b64u(ivMeta) + "." + b64u(encMetaBuf) }
-      });
-      if (!res.ok) { alert("Relay error creating pipe."); return; }
+        const ivMeta = crypto.getRandomValues(new Uint8Array(12));
+        const metaBytes = new TextEncoder().encode(JSON.stringify({ name: file.name, type: file.type || "application/octet-stream", size: file.size, gzip: useGzip }));
+        const encMetaBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv: ivMeta }, aesKey, metaBytes);
 
-      const shareUrl = `${location.origin}/#code=${codeStr}`;
-      document.getElementById('shareBox').style.display = 'block';
-      document.getElementById('beamCodeDisplay').innerText = codeStr.slice(0, 3) + "-" + codeStr.slice(3);
-      document.getElementById('shareLink').value = shareUrl;
+        const res = await fetch('/api/pipe/create?customId=' + pipeId, {
+          method: 'POST',
+          headers: { 'X-Enc-Meta': b64u(ivMeta) + "." + b64u(encMetaBuf) }
+        });
+        if (!res.ok) { alert("Relay error creating pipe."); return; }
 
-      while (true) {
-        const wRes = await fetch('/api/pipe/wait/' + pipeId);
-        if (!wRes.ok) return;
-        const { ready } = await wRes.json();
-        if (ready) break;
+        const shareUrl = `${location.origin}/#code=${codeStr}`;
+        document.getElementById('shareBox').style.display = 'block';
+        document.getElementById('beamCodeDisplay').innerText = codeStr.slice(0, 3) + "-" + codeStr.slice(3);
+        document.getElementById('shareLink').value = shareUrl;
+
+        while (true) {
+          const wRes = await fetch('/api/pipe/wait/' + pipeId);
+          if (!wRes.ok) return;
+          const { ready } = await wRes.json();
+          if (ready) break;
+        }
+
+        document.getElementById('txStatus').innerHTML = `<span style="color:#34d399;">🚀 Receiver connected! Streaming 1MB chunks (${useGzip ? 'GZIP' : 'Direct'})...</span>`;
+        const stream = useGzip ? file.stream().pipeThrough(new CompressionStream('gzip')) : file.stream();
+        const reader = stream.getReader();
+
+        let sentBytes = 0;
+        let buffer = new Uint8Array(0);
+        const startTime = Date.now();
+
+        async function flushPacket(bytes) {
+          const ivChunk = crypto.getRandomValues(new Uint8Array(12));
+          const encChunk = await crypto.subtle.encrypt({ name: "AES-GCM", iv: ivChunk }, aesKey, bytes);
+          const packet = new Uint8Array(12 + encChunk.byteLength);
+          packet.set(ivChunk, 0);
+          packet.set(new Uint8Array(encChunk), 12);
+          await fetch('/api/pipe/push/' + pipeId, { method: 'POST', body: packet });
+          sentBytes += bytes.byteLength;
+          const sec = Math.max(0.1, (Date.now() - startTime) / 1000);
+          const pct = file.size > 0 ? Math.min(99, Math.round((sentBytes / file.size) * 100)) : 75;
+          document.getElementById('txBar').style.width = pct + '%';
+          document.getElementById('txMetrics').innerText = `${(sentBytes / 1048576).toFixed(2)} / ${(file.size / 1048576).toFixed(2)} MB (${((sentBytes / 1048576) / sec).toFixed(2)} MB/s)`;
+        }
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (value) {
+            const merged = new Uint8Array(buffer.length + value.length);
+            merged.set(buffer); merged.set(value, buffer.length);
+            buffer = merged;
+            while (buffer.length >= CHUNK_BATCH_SIZE) {
+              await flushPacket(buffer.slice(0, CHUNK_BATCH_SIZE));
+              buffer = buffer.slice(CHUNK_BATCH_SIZE);
+            }
+          }
+          if (done) {
+            if (buffer.length > 0) await flushPacket(buffer);
+            break;
+          }
+        }
+
+        await fetch('/api/pipe/push/' + pipeId, { method: 'POST', headers: { 'X-EOF': '1' } });
+        document.getElementById('txBar').style.width = '100%';
+        document.getElementById('txStatus').innerHTML = '<span style="color:#34d399;">✓ Live stream complete! Zero data left on relay.</span>';
+      } finally {
+        if (wakeLock) try { await wakeLock.release(); } catch (e) {}
       }
-
-      document.getElementById('txStatus').innerHTML = '<span style="color:#34d399;">🚀 Receiver connected! Compressing &amp; streaming live...</span>';
-      const reader = file.stream().pipeThrough(new CompressionStream('gzip')).getReader();
-      let sentCompressed = 0;
-      const startTime = Date.now();
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        const ivChunk = crypto.getRandomValues(new Uint8Array(12));
-        const encChunk = await crypto.subtle.encrypt({ name: "AES-GCM", iv: ivChunk }, aesKey, value);
-        const packet = new Uint8Array(12 + encChunk.byteLength);
-        packet.set(ivChunk, 0);
-        packet.set(new Uint8Array(encChunk), 12);
-
-        await fetch('/api/pipe/push/' + pipeId, { method: 'POST', body: packet });
-        sentCompressed += value.byteLength;
-        const sec = Math.max(0.1, (Date.now() - startTime) / 1000);
-        document.getElementById('txBar').style.width = '75%';
-        document.getElementById('txMetrics').innerText = `${(sentCompressed / 1048576).toFixed(2)} MB compressed streamed (${((sentCompressed / 1048576) / sec).toFixed(2)} MB/s)`;
-      }
-
-      await fetch('/api/pipe/push/' + pipeId, { method: 'POST', headers: { 'X-EOF': '1' } });
-      document.getElementById('txBar').style.width = '100%';
-      document.getElementById('txStatus').innerHTML = '<span style="color:#34d399;">✓ Live stream complete! Zero data left on relay.</span>';
     };
-
     window.copyShareLink = function() {
       const inp = document.getElementById('shareLink');
       inp.select();
@@ -189,51 +219,60 @@
     };
 
     async function receiveFromCode(rawCode) {
-      const cleanCode = rawCode.replace(/[^0-9]/g, '');
-      document.getElementById('sendCard').style.display = 'none';
-      document.getElementById('receiveCard').style.display = 'block';
-      const rxStatus = document.getElementById('rxStatus');
+      const wakeLock = await requestWakeLock();
+      try {
+        const cleanCode = rawCode.replace(/[^0-9]/g, '');
+        document.getElementById('sendCard').style.display = 'none';
+        document.getElementById('receiveCard').style.display = 'block';
+        const rxStatus = document.getElementById('rxStatus');
 
-      const { pipeId, aesKey } = await deriveKeys(cleanCode);
-      let meta = null;
-      const decryptedChunks = [];
-      let receivedBytes = 0;
+        const { pipeId, aesKey } = await deriveKeys(cleanCode);
+        let meta = null;
+        const decryptedChunks = [];
+        let receivedBytes = 0;
+        const startTime = Date.now();
 
-      while (true) {
-        const res = await fetch('/api/pipe/pull/' + pipeId);
-        if (res.status === 204) continue;
-        if (!res.ok) { rxStatus.innerText = "❌ Stream not found, expired, or invalid code."; return; }
+        while (true) {
+          const res = await fetch('/api/pipe/pull/' + pipeId);
+          if (res.status === 204) continue;
+          if (!res.ok) { rxStatus.innerText = "❌ Stream not found, expired, or invalid code."; return; }
 
-        if (!meta) {
-          const [ivM, encM] = (res.headers.get('X-Enc-Meta') || "").split('.');
-          const decM = await crypto.subtle.decrypt({ name: "AES-GCM", iv: ub64(ivM) }, aesKey, ub64(encM));
-          meta = JSON.parse(new TextDecoder().decode(decM));
+          if (!meta) {
+            const [ivM, encM] = (res.headers.get('X-Enc-Meta') || "").split('.');
+            const decM = await crypto.subtle.decrypt({ name: "AES-GCM", iv: ub64(ivM) }, aesKey, ub64(encM));
+            meta = JSON.parse(new TextDecoder().decode(decM));
+          }
+
+          if (res.headers.get('X-EOF') === '1') break;
+
+          const packet = new Uint8Array(await res.arrayBuffer());
+          if (packet.byteLength > 12) {
+            const decChunk = await crypto.subtle.decrypt({ name: "AES-GCM", iv: packet.slice(0, 12) }, aesKey, packet.slice(12));
+            decryptedChunks.push(decChunk);
+            receivedBytes += decChunk.byteLength;
+            const sec = Math.max(0.1, (Date.now() - startTime) / 1000);
+            const pct = meta.size > 0 ? Math.min(99, Math.round((receivedBytes / meta.size) * 100)) : 50;
+            document.getElementById('rxBar').style.width = pct + '%';
+            rxStatus.innerText = `${pct}% • ${(receivedBytes / 1048576).toFixed(2)} / ${(meta.size / 1048576).toFixed(2)} MB (${((receivedBytes / 1048576) / sec).toFixed(2)} MB/s)`;
+          }
         }
 
-        if (res.headers.get('X-EOF') === '1') break;
-
-        const packet = new Uint8Array(await res.arrayBuffer());
-        if (packet.byteLength > 12) {
-          const decChunk = await crypto.subtle.decrypt({ name: "AES-GCM", iv: packet.slice(0, 12) }, aesKey, packet.slice(12));
-          decryptedChunks.push(decChunk);
-          receivedBytes += decChunk.byteLength;
-          const pct = meta.size > 0 ? Math.min(99, Math.round((receivedBytes / meta.size) * 100)) : 50;
-          document.getElementById('rxBar').style.width = pct + '%';
-          rxStatus.innerText = `Streaming "${meta.name}"... ${(receivedBytes / 1048576).toFixed(2)} MB received`;
+        let finalBlob = new Blob(decryptedChunks, { type: meta.type });
+        if (meta.gzip) {
+          rxStatus.innerText = `Decompressing "${meta.name}"...`;
+          const decompressed = await new Response(finalBlob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+          finalBlob = new Blob([decompressed], { type: meta.type });
         }
+
+        const url = URL.createObjectURL(finalBlob);
+        document.getElementById('rxBar').style.width = '100%';
+        rxStatus.innerHTML = `✓ Ready: <strong>${meta.name}</strong> (${(finalBlob.size / 1048576).toFixed(2)} MB)`;
+        const btn = document.getElementById('downloadBtn');
+        btn.style.display = 'inline-block';
+        btn.onclick = () => { const a = document.createElement('a'); a.href = url; a.download = meta.name; a.click(); };
+      } finally {
+        if (wakeLock) try { await wakeLock.release(); } catch (e) {}
       }
-
-      rxStatus.innerText = `Decompressing "${meta.name}"...`;
-      const gzBlob = new Blob(decryptedChunks);
-      const finalBlob = await new Response(gzBlob.stream().pipeThrough(new DecompressionStream('gzip'))).blob();
-      const typedBlob = new Blob([finalBlob], { type: meta.type });
-      const url = URL.createObjectURL(typedBlob);
-
-      document.getElementById('rxBar').style.width = '100%';
-      rxStatus.innerHTML = `✓ Ready: <strong>${meta.name}</strong> (${(typedBlob.size / 1048576).toFixed(2)} MB)`;
-      const btn = document.getElementById('downloadBtn');
-      btn.style.display = 'inline-block';
-      btn.onclick = () => { const a = document.createElement('a'); a.href = url; a.download = meta.name; a.click(); };
     }
 
     const dz = document.getElementById('dropZone');
