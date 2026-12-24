@@ -63,6 +63,20 @@ const std::string EMBEDDED_INDEX_HTML = R"QB_HTML(
     .modal-box h3 { font-size: 18px; margin-bottom: 12px; color: #f4f4f5; }
     .modal-box p { font-size: 13px; color: #a1a1aa; margin-bottom: 10px; }
   </style>
+  <script>
+    (() => {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+      const x = c.getContext('2d');
+      x.fillStyle = '#09090b'; x.fillRect(0, 0, 64, 64);
+      x.fillStyle = '#facc15'; x.beginPath();
+      x.moveTo(40, 2); x.lineTo(10, 36); x.lineTo(30, 36); x.lineTo(22, 62); x.lineTo(54, 26); x.lineTo(34, 26);
+      x.closePath(); x.fill();
+      document.querySelectorAll("link[rel*='icon']").forEach(e => e.remove());
+      const l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/png'; l.href = c.toDataURL('image/png');
+      document.head.appendChild(l);
+    })();
+  </script>
+  <title>QuantumBeam by btctrl-labs — Zero-Storage Encrypted Live Transfer</title>
 </head>
 <body>
   <div class="container">
